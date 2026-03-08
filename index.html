@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salão de Beleza R.tual</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Outfit', sans-serif; }
+    .product-card:hover { transform: translateY(-8px); }
+    .color-swatch { transition: all 0.2s ease; }
+    .color-swatch:hover { transform: scale(1.15); }
+    .btn-primary { transition: all 0.3s ease; }
+    .btn-primary:hover { transform: scale(1.02); }
+    .cart-badge { animation: pulse 2s infinite; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .cart-item { animation: slideIn 0.3s ease; }
+    .toast {
+      animation: toastIn 0.3s ease, toastOut 0.3s ease 2.7s forwards;
+    }
+    .service-cover {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .hero-tags svg { display: none; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(20px); }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full">
+  <div id="app" class="min-h-full w-full bg-white"><!-- Header -->
+   <header class="bg-black text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+     <div class="flex items-center gap-3">
+      <div class="w-20 h-20 bg-white rounded-full flex flex-col items-center justify-center text-black leading-tight text-center px-1 shadow-sm">
+       <span class="text-lg font-extrabold">R.tual</span>
+       <span class="text-xs font-semibold tracking-normal">Hair Care</span>
+      </div>
+      <h1 id="store-name" class="text-2xl font-bold">R.tual</h1>
+     <button id="cart-btn" class="relative bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-full flex items-center gap-2 transition-all text-white">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+      </svg><span>Meus Agendamentos</span> <span id="cart-count" class="cart-badge absolute -top-2 -right-2 bg-white text-black text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center hidden">0</span> </button>
+    </div>
+   </header><!-- Hero Section -->
+   <section class="bg-black text-white py-16 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+     <h2 id="hero-title" class="text-4xl md:text-5xl font-bold mb-4">Transforme sua beleza com nossos serviços premium</h2>
+     <p id="hero-subtitle" class="text-xl opacity-90 mb-8">Cortes, coloração e cuidados com a melhor qualidade e profissionais experientes</p>
+     <div class="hero-tags flex flex-wrap justify-center gap-4">
+      <button id="history-btn" type="button" class="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full hover:bg-white/30 transition-colors" aria-expanded="false">
+       <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+        <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" />
+       </svg><span>Nossa História</span>
+      </button>
+      <div class="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full">
+       <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+        <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" />
+       </svg><span>📍 Alameda dos Vidoeiros, 455 loja 33 Gramado Mall</span>
+      </div>
+      <div class="flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full">
+       <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+        <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" />
+       </svg><span>📞 19 993895612</span>
+      </div>
+     </div>
+     <div id="history-content" class="hidden mt-6 mx-auto max-w-3xl bg-white/10 border border-white/20 rounded-2xl p-5 text-left">
+      <p class="text-sm md:text-base leading-relaxed">
+       O R.TUAL é fruto da visão de Rita Domingues, especialista há mais de 30 anos em cabelos, mechas e alongamentos, que sempre entendeu que beleza verdadeira começa pelo cuidado consciente. Ao lado de seu sócio e marido, Fabiano Gomes, esse espaço foi construído para transformar essa forma de pensar em uma experiência concreta para cada cliente.
+      </p>
+     </div>
+    </div>
+   </section><!-- Categories -->
+   <section class="py-8 px-4 bg-white border-b border-stone-200">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-center gap-4"><button class="category-btn active px-6 py-2 rounded-full bg-black text-white font-medium transition-all" data-category="all">Todos</button> <button class="category-btn px-6 py-2 rounded-full bg-stone-200 text-stone-700 font-medium hover:bg-gray-300 transition-all" data-category="cortes">Cortes</button> <button class="category-btn px-6 py-2 rounded-full bg-stone-200 text-stone-700 font-medium hover:bg-gray-300 transition-all" data-category="coloracao">Coloração</button> <button class="category-btn px-6 py-2 rounded-full bg-stone-200 text-stone-700 font-medium hover:bg-gray-300 transition-all" data-category="hidratacao">Hidratação</button> <button class="category-btn px-6 py-2 rounded-full bg-stone-200 text-stone-700 font-medium hover:bg-gray-300 transition-all" data-category="manicure">Manicure</button> <button class="category-btn px-6 py-2 rounded-full bg-stone-200 text-stone-700 font-medium hover:bg-gray-300 transition-all" data-category="pedicure">Pedicure</button>
+    </div>
+   </section><!-- Products Grid -->
+   <section class="py-12 px-4">
+    <div class="max-w-7xl mx-auto">
+     <h3 class="text-2xl font-bold text-stone-800 mb-8">Nossos Serviços</h3>
+     <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"><!-- Products will be rendered here -->
+     </div>
+    </div>
+   </section><!-- Painel de Agendamentos -->
+   <div id="cart-overlay" class="fixed inset-0 bg-black/50 z-50 hidden opacity-0 transition-opacity"></div>
+   <aside id="cart-sidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300">
+    <div class="flex flex-col h-full">
+     <div class="flex items-center justify-between p-6 border-b border-stone-200">
+      <h3 class="text-xl font-bold text-stone-800">Meus Agendamentos</h3><button id="close-cart" class="p-2 hover:bg-stone-100 rounded-full transition-colors">
+       <svg class="w-6 h-6 text-stone-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+       </svg></button>
+     </div>
+     <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+      <p id="empty-cart" class="text-center text-stone-500 py-8">Seus agendamentos estão vazios</p>
+     </div>
+     <div id="cart-footer" class="border-t border-stone-200 p-6 hidden">
+      <div class="flex justify-between items-center mb-4"><span class="text-lg font-medium text-stone-700">Total:</span> <span id="cart-total" class="text-2xl font-bold text-emerald-700">R$ 0,00</span>
+      </div><button id="checkout-btn" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white py-4 rounded-xl font-semibold text-lg btn-primary">Finalizar Agendamento</button>
+     </div>
+    </div>
+   </aside><!-- Toast Container -->
+   <div id="toast-container" class="fixed bottom-4 right-4 z-50"></div>
+  </div>
+  <script>
+    // Dados dos serviços
+    const products = [
+      { id: 's1', name: 'Corte Feminino', category: 'cortes', price: 50.00, duration: '1h', image: 'img/corte.png' },
+      { id: 's3', name: 'Coloração Completa', category: 'coloracao', price: 120.00, duration: '2h', image: 'img/coloracao.png' },
+      { id: 's4', name: 'Hidratação Capilar', category: 'hidratacao', price: 80.00, duration: '1h 30min', image: 'img/hidratacao.png' },
+      { id: 's5', name: 'Manicure', category: 'manicure', price: 40.00, duration: '45min', image: 'img/manicure.png' },
+      { id: 's6', name: 'Pedicure', category: 'pedicure', price: 35.00, duration: '1h', image: 'img/pedicure.png' },
+      { id: 's7', name: 'Escova', category: 'cortes', price: 35.00, duration: '30min', image: 'img/escova.png' }
+    ];
+
+    // Configuração padrão do editor
+    const defaultConfig = {
+      store_name: 'R.tual',
+      hero_title: 'Transforme sua beleza com nossos serviços premium',
+      hero_subtitle: 'Cortes, coloração e cuidados com a melhor qualidade e profissionais experientes',
+      primary_color: '#000000',
+      secondary_color: '#ffffff',
+      text_color: '#000000',
+      accent_color: '#ffffff',
+      button_color: '#000000',
+      font_family: 'Outfit'
+    };
+
+    let agendamentos = [];
+    let currentCategory = 'all';
+    let hideBadgeUntilNextAdd = false;
+
+    function hasDataSdk() {
+      return Boolean(window.dataSdk && window.dataSdk.create && window.dataSdk.update && window.dataSdk.delete);
+    }
+
+    // Sincronização com Data SDK
+    const dataHandler = {
+      onDataChanged(data) {
+        agendamentos = data;
+        renderAgendamentos();
+        updateBadgeAgendamentos();
+      }
+    };
+
+    // Renderização dos serviços
+    function renderProducts(category = 'all') {
+      const grid = document.getElementById('products-grid');
+      const filtered = category === 'all' ? products : products.filter(p => p.category === category);
+      
+      grid.innerHTML = filtered.map(product => `
+        <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl" data-product-id="${product.id}">
+          <div class="h-48 relative overflow-hidden service-cover" data-image="${product.image}">
+          </div>
+          <div class="p-5">
+            <span class="text-xs font-medium text-black uppercase tracking-wide">${getCategoryName(product.category)}</span>
+            <h4 class="text-lg font-semibold text-stone-800 mt-1 mb-2">${product.name}</h4>
+            <div class="flex items-center gap-2 text-sm text-stone-500 mb-3">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 14a6 6 0 110-12 6 6 0 010 12z"/></svg>
+              <span>${product.duration}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-2xl font-bold text-black">R$ ${product.price.toFixed(2).replace('.', ',')}</span>
+              </div>
+              <button class="add-to-cart bg-black hover:bg-gray-800 text-white px-4 py-2 rounded-xl font-medium btn-primary flex items-center gap-2" data-product="${product.id}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                </svg>
+                Agendar
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('.service-cover').forEach(cover => {
+        cover.style.backgroundImage = `linear-gradient(135deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.1) 100%), url('${cover.dataset.image}')`;
+      });
+
+      // Eventos dos botões de agendamento
+      document.querySelectorAll('.add-to-cart').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const productId = e.currentTarget.dataset.product;
+          addToCart(productId);
+        });
+      });
+    }
+
+    function getCategoryName(cat) {
+      const names = { cortes: 'Cortes', coloracao: 'Coloração', hidratacao: 'Hidratação', manicure: 'Manicure', pedicure: 'Pedicure' };
+      return names[cat] || cat;
+    }
+
+    // Fluxo de agendamentos
+    async function addToCart(productId) {
+      hideBadgeUntilNextAdd = false;
+
+      if (agendamentos.length >= 999) {
+        showToast('Limite máximo de itens atingido', 'error');
+        return;
+      }
+
+      const product = products.find(p => p.id === productId);
+      if (!product) {
+        showToast('Serviço não encontrado', 'error');
+        return;
+      }
+      const existingItem = agendamentos.find(item => item.product_id === productId);
+
+      // Fallback local quando Data SDK não estiver disponível
+      if (!hasDataSdk()) {
+        if (existingItem) {
+          existingItem.quantity += 1;
+          showToast(`${product.name} atualizado!`, 'success');
+        } else {
+          agendamentos.push({
+            __backendId: `local-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+            product_id: productId,
+            product_name: product.name,
+            quantity: 1,
+            price: product.price,
+            added_at: new Date().toISOString()
+          });
+          showToast(`${product.name} agendado!`, 'success');
+        }
+        renderAgendamentos();
+        updateBadgeAgendamentos();
+        toggleCart(true);
+        return;
+      }
+
+      if (existingItem) {
+        const updatedItem = { ...existingItem, quantity: existingItem.quantity + 1 };
+        const result = await window.dataSdk.update(updatedItem);
+        if (!result.isOk) {
+          showToast('Erro ao atualizar reserva', 'error');
+        } else {
+          existingItem.quantity = updatedItem.quantity;
+          renderAgendamentos();
+          updateBadgeAgendamentos();
+          showToast(`${product.name} atualizado!`, 'success');
+          toggleCart(true);
+        }
+      } else {
+        const newItem = {
+          product_id: productId,
+          product_name: product.name,
+          quantity: 1,
+          price: product.price,
+          added_at: new Date().toISOString()
+        };
+        const result = await window.dataSdk.create(newItem);
+        if (!result.isOk) {
+          showToast('Erro ao agendar', 'error');
+        } else {
+          // Se callback do SDK atrasar, atualiza visual localmente
+          const alreadyAdded = agendamentos.find(item => item.product_id === productId);
+          if (alreadyAdded) {
+            alreadyAdded.quantity += 1;
+          } else {
+            agendamentos.push({
+              __backendId: `local-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+              ...newItem
+            });
+          }
+          renderAgendamentos();
+          updateBadgeAgendamentos();
+          showToast(`${product.name} agendado!`, 'success');
+          toggleCart(true);
+        }
+      }
+    }
+
+    async function updateQuantity(item, delta) {
+      const newQty = item.quantity + delta;
+      if (newQty <= 0) {
+        await removeFromCart(item);
+      } else {
+        if (!hasDataSdk()) {
+          item.quantity = newQty;
+          renderAgendamentos();
+          updateBadgeAgendamentos();
+          return;
+        }
+
+        const previousQty = item.quantity;
+        item.quantity = newQty;
+        const result = await window.dataSdk.update(item);
+        if (!result.isOk) {
+          item.quantity = previousQty;
+          showToast('Erro ao atualizar quantidade', 'error');
+        } else {
+          renderAgendamentos();
+          updateBadgeAgendamentos();
+        }
+      }
+    }
+
+    async function removeFromCart(item) {
+      if (!hasDataSdk()) {
+        agendamentos = agendamentos.filter(i => i.__backendId !== item.__backendId);
+        renderAgendamentos();
+        updateBadgeAgendamentos();
+        showToast('Item removido', 'success');
+        return;
+      }
+
+      const result = await window.dataSdk.delete(item);
+      if (!result.isOk) {
+        showToast('Erro ao remover item', 'error');
+      } else {
+        // Garante atualização imediata mesmo sem callback do SDK
+        agendamentos = agendamentos.filter(i => i.__backendId !== item.__backendId);
+        renderAgendamentos();
+        updateBadgeAgendamentos();
+        showToast('Item removido', 'success');
+      }
+    }
+
+    function renderAgendamentos() {
+      const cartItemsEl = document.getElementById('cart-items');
+      const cartFooter = document.getElementById('cart-footer');
+      const cartTotal = document.getElementById('cart-total');
+
+      if (agendamentos.length === 0) {
+        cartFooter.classList.add('hidden');
+        cartItemsEl.innerHTML = '<p id="empty-cart" class="text-center text-stone-500 py-8">Seus agendamentos estão vazios</p>';
+        return;
+      }
+
+      cartFooter.classList.remove('hidden');
+      
+      cartItemsEl.innerHTML = agendamentos.map(item => `
+        <div class="cart-item flex gap-4 py-4 border-b border-stone-100" data-item-id="${item.__backendId}">
+          <div class="w-16 h-16 rounded-xl flex-shrink-0 bg-black flex items-center justify-center">
+            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17 3h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM7 3h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM17 13h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zM7 13h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zM12 8.5L8.5 12l3.5 3.5 3.5-3.5L12 8.5z"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h4 class="font-medium text-stone-800 truncate">${item.product_name}</h4>
+            <p class="text-sm text-stone-500">R$ ${item.price.toFixed(2).replace('.', ',')} cada</p>
+            <div class="flex items-center gap-3 mt-2">
+              <button class="qty-btn w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center transition-colors" data-action="decrease" data-id="${item.__backendId}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/></svg>
+              </button>
+              <span class="font-medium text-stone-800">${item.quantity}</span>
+              <button class="qty-btn w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center transition-colors" data-action="increase" data-id="${item.__backendId}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12m6-6H6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="font-bold text-emerald-700">R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}</p>
+            <button class="remove-btn text-stone-400 hover:text-red-500 mt-2 transition-colors" data-id="${item.__backendId}">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      const total = agendamentos.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      cartTotal.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+
+      // Eventos de quantidade e remoção
+      document.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = e.currentTarget.dataset.id;
+          const action = e.currentTarget.dataset.action;
+          const item = agendamentos.find(i => i.__backendId === id);
+          if (item) {
+            updateQuantity(item, action === 'increase' ? 1 : -1);
+          }
+        });
+      });
+
+      document.querySelectorAll('.remove-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = e.currentTarget.dataset.id;
+          const item = agendamentos.find(i => i.__backendId === id);
+          if (item) {
+            removeFromCart(item);
+          }
+        });
+      });
+      
+    }
+
+    function updateBadgeAgendamentos() {
+      const badge = document.getElementById('cart-count');
+      if (hideBadgeUntilNextAdd) {
+        badge.classList.add('hidden');
+        return;
+      }
+      const count = agendamentos.reduce((sum, item) => sum + item.quantity, 0);
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    // Compatibilidade com nomes antigos
+    function renderCart() { renderAgendamentos(); }
+    function updateCartBadge() { updateBadgeAgendamentos(); }
+
+    function toggleCart(show) {
+      const sidebar = document.getElementById('cart-sidebar');
+      const overlay = document.getElementById('cart-overlay');
+      
+      if (show) {
+        sidebar.classList.remove('translate-x-full');
+        overlay.classList.remove('hidden');
+        setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+      } else {
+        sidebar.classList.add('translate-x-full');
+        overlay.classList.add('opacity-0');
+        setTimeout(() => overlay.classList.add('hidden'), 300);
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg mb-2 ${type === 'success' ? 'bg-emerald-700 text-white' : 'bg-red-600 text-white'}`;
+      toast.innerHTML = `
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+          ${type === 'success' 
+            ? '<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>'
+            : '<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>'}
+        </svg>
+        <span class="font-medium">${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    const historyBtn = document.getElementById('history-btn');
+    const historyContent = document.getElementById('history-content');
+    if (historyBtn && historyContent) {
+      historyBtn.addEventListener('click', () => {
+        const isHidden = historyContent.classList.toggle('hidden');
+        historyBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+    }
+
+    // Filtro de categorias
+    document.querySelectorAll('.category-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.category-btn').forEach(b => {
+          b.classList.remove('bg-emerald-800', 'bg-black', 'text-white');
+          b.classList.add('bg-stone-200', 'text-stone-700');
+        });
+        e.currentTarget.classList.remove('bg-stone-200', 'text-stone-700');
+        e.currentTarget.classList.add('bg-black', 'text-white');
+        currentCategory = e.currentTarget.dataset.category;
+        renderProducts(currentCategory);
+      });
+    });
+
+    // Abertura e fechamento do painel
+    document.getElementById('cart-btn').addEventListener('click', () => toggleCart(true));
+    document.getElementById('close-cart').addEventListener('click', () => toggleCart(false));
+    document.getElementById('cart-overlay').addEventListener('click', () => toggleCart(false));
+
+    // Finalização do agendamento
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+      hideBadgeUntilNextAdd = true;
+      updateBadgeAgendamentos();
+      showToast('Agendamento finalizado com sucesso!', 'success');
+      toggleCart(false);
+    });
+
+    // Integração com Element SDK
+    async function onConfigChange(config) {
+      const c = { ...defaultConfig, ...config };
+      document.getElementById('store-name').textContent = c.store_name;
+      document.getElementById('hero-title').textContent = c.hero_title;
+      document.getElementById('hero-subtitle').textContent = c.hero_subtitle;
+      
+      document.querySelectorAll('#store-name, h3, h4, p, span').forEach(el => {
+        el.style.fontFamily = `${c.font_family}, sans-serif`;
+      });
+    }
+
+    function mapToCapabilities(config) {
+      const c = { ...defaultConfig, ...config };
+      return {
+        recolorables: [
+          { get: () => c.primary_color, set: (v) => window.elementSdk.setConfig({ primary_color: v }) },
+          { get: () => c.secondary_color, set: (v) => window.elementSdk.setConfig({ secondary_color: v }) },
+          { get: () => c.text_color, set: (v) => window.elementSdk.setConfig({ text_color: v }) },
+          { get: () => c.accent_color, set: (v) => window.elementSdk.setConfig({ accent_color: v }) },
+          { get: () => c.button_color, set: (v) => window.elementSdk.setConfig({ button_color: v }) }
+        ],
+        borderables: [],
+        fontEditable: { 
+          get: () => c.font_family, 
+          set: (v) => window.elementSdk.setConfig({ font_family: v }) 
+        },
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      const c = { ...defaultConfig, ...config };
+      return new Map([
+        ['store_name', c.store_name],
+        ['hero_title', c.hero_title],
+        ['hero_subtitle', c.hero_subtitle]
+      ]);
+    }
+
+    // Inicialização
+    async function init() {
+      renderProducts();
+      
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues
+        });
+      }
+
+      if (hasDataSdk()) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error('Failed to initialize Data SDK');
+        }
+      }
+    }
+
+    init();
+ </script></body>
+</html>
